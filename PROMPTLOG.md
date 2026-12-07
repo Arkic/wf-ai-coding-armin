@@ -101,3 +101,14 @@ Korrektur: BEDINGUNG 1 nach Beispiel der KI geschrieben, BEDINGUNG 2 selbst (&& 
            Geprüft mit 6 Testfällen (5/6, 5/7, 4/6, 1/1, leer/leer, 5/leer) – alle wie erwartet, die Erklärung der KI stimmte.
            Hinweis der KI nicht umgesetzt: leer/leer meldet «keine richtig» statt «bitte ausfüllen» (nicht Teil der Aufgabe).
            Prompt-Log-Eintrag von der KI geschrieben.
+
+### #8 · Tag 3
+Ziel:      Datenmodell des Schiebe-Puzzles in SPEC.md (Übung E-Learning L2)
+Modus:     Browser-Chat (Claude) – Vorschlag der KI auf Basis meiner Datenkarte
+Prompt:    Übung «Datenmodell» gezeigt → Vorschlag für Objekte → «das passt»
+Ergebnis:  Objekt Bestzeit (feldgroesse, sekunden) mit 3 Beispieldatensätzen als Array von Objekten;
+           Objekt Spielstand (level, kacheln, zeit, geloest); feldgroesse wird aus level berechnet, nicht gespeichert.
+           Datenkarte angepasst: bestzeiten = Liste von Objekten.
+Korrektur: Vorschlag gelesen und übernommen. Selbst-Check User Story 6 (Bestzeit pro Feldgrösse): bestzeiten[0].sekunden → 42 ✓
+           Syntax der Datensätze von der KI getestet (kein Fehler). Schritt 4 (Ask) entfällt, weil das Modell schon von der KI kam.
+           Prompt-Log-Eintrag von der KI geschrieben.

@@ -24,18 +24,33 @@ Nur für mich – zum Spielen, wenn mir langweilig ist.
 *Welche Dinge (Objekte) gibt es, und welche Eigenschaften mit welchem Typ haben sie?*
 
 ```
-// Objekt: … · Zweck: …
+// Objekt: Bestzeit · Zweck: schnellste Zeit pro Feldgrösse merken (im Browser gespeichert)
 {
-  eigenschaft: "Text",
-  anzahl: 0,
-  erledigt: false
+  feldgroesse: 3,   // Zahl: 3, 4 oder 5
+  sekunden: 42      // Zahl: Zeit in Sekunden
 }
+
+// Drei Beispieldatensätze
+const bestzeiten = [
+  { feldgroesse: 3, sekunden: 42 },
+  { feldgroesse: 4, sekunden: 130 },
+  { feldgroesse: 5, sekunden: 400 }
+];
+
+// Objekt: Spielstand · Zweck: das laufende Spiel
+{
+  level: 1,                              // Zahl
+  kacheln: [1, 2, 3, 4, 5, 6, 7, 0, 8],  // Liste von Zahlen, 0 = leeres Feld
+  zeit: 0,                               // Zahl: Sekunden seit Levelstart
+  geloest: false                         // Wahrheitswert
+}
+// feldgroesse wird aus level berechnet und nicht gespeichert
 ```
 
 ## Datenkarte
 | Frage | Meine App |
 | --- | --- |
-| Welche Daten gibt es? | `level` (Zahl), z. B. 1<br>`feldgroesse` (Zahl, berechnet aus `level`): 3, 4 oder 5<br>`kacheln` (Liste von Zahlen), z. B. `[1, 2, 3, 4, 5, 6, 7, 0, 8]` – 0 = leeres Feld<br>`zeit` (Zahl, Sekunden)<br>`bestzeiten` (je eine Zahl für 3×3, 4×4, 5×5, im Browser gespeichert) |
+| Welche Daten gibt es? | `level` (Zahl), z. B. 1<br>`feldgroesse` (Zahl, berechnet aus `level`): 3, 4 oder 5<br>`kacheln` (Liste von Zahlen), z. B. `[1, 2, 3, 4, 5, 6, 7, 0, 8]` – 0 = leeres Feld<br>`zeit` (Zahl, Sekunden)<br>`bestzeiten` (Liste von Objekten mit `feldgroesse` und `sekunden`, im Browser gespeichert) |
 | Welche Eingaben braucht es? | Klick auf eine Kachel (welche Kachel angeklickt wurde)<br>Klick auf den Button «Nächstes Level» (erscheint erst, wenn das Level gelöst ist) |
 | Welche Entscheidungen werden getroffen? | Liegt die angeklickte Kachel direkt neben dem leeren Feld (oben, unten, links, rechts – nicht diagonal)? → rutscht / passiert nichts<br>Sind alle Kacheln in der richtigen Reihenfolge (1, 2, 3 …, leeres Feld unten rechts)? → Level gelöst, Uhr stoppt<br>Sind 5 Levels geschafft? → Feld eine Stufe grösser (höchstens 5×5)<br>Ist die Zeit besser als die Bestzeit für diese Feldgrösse? → neue Bestzeit speichern<br>Ist das Feld nach dem Mischen schon gelöst? → neu mischen |
 | Was wird wiederholt? | Uhr: jede Sekunde +1<br>Raster zeichnen: für jede Kachel ein Feld anzeigen<br>Gelöst prüfen: jede Kachel mit ihrer richtigen Position vergleichen<br>Mischen: viele zufällige, aber erlaubte Züge (damit das Puzzle lösbar bleibt) |
