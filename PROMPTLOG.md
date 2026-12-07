@@ -79,3 +79,13 @@ Ergebnis:  Neue Regeln für #infoleiste, #spielfeld (display: grid, 3 Spalten), 
 Korrektur: Angepasst: Titel schwarz und fett statt blau (selbst entschieden, von der KI umgesetzt).
            Geprüft: Vorschau zeigt das 3×3-Feld mit hellgrauer Lücke zwischen 7 und 8; Titel schwarz und fett.
            Code und Prompt-Log-Eintrag von der KI geschrieben.
+
+### #6 · Tag 2
+Ziel:      Erstes Event: Klick auf eine Kachel zeigt unter dem Spielfeld, welche Kachel angeklickt wurde
+Modus:     Browser-Chat (Claude) – die KI hat script.js geschrieben
+Prompt:    «nächster Schritt» (Schritt 4: ein erstes Event)
+Ergebnis:  script.js: alle Kacheln holen (querySelectorAll), jeder Kachel per Schleife einen Klick-Befehl geben,
+           Funktion kachelAngeklickt schreibt «Kachel X angeklickt» in #meldung; Klick auf das leere Feld wird ignoriert (if)
+Korrektur: Geprüft (erst vorhergesagt, dann getestet): Klick auf 5 und 8 zeigt «Kachel 5/8 angeklickt»,
+           Klick auf das leere Feld ändert nichts, Konsole ohne neue Fehler – alles wie erwartet.
+           Code und Prompt-Log-Eintrag von der KI geschrieben.
