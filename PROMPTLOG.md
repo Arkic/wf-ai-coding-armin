@@ -89,3 +89,15 @@ Ergebnis:  script.js: alle Kacheln holen (querySelectorAll), jeder Kachel per Sc
 Korrektur: Geprüft (erst vorhergesagt, dann getestet): Klick auf 5 und 8 zeigt «Kachel 5/8 angeklickt»,
            Klick auf das leere Feld ändert nichts, Konsole ohne neue Fehler – alles wie erwartet.
            Code und Prompt-Log-Eintrag von der KI geschrieben.
+
+### #7 · Tag 3
+Ziel:      Übung Quiz-Logik (E-Learning L1): drei Rückmeldungen mit if / else if / else
+Modus:     Bedingungen selbst geschrieben (ohne Completion); Browser-Chat (Claude) als Tutor und statt Copilot Ask
+Prompt:    Gerüst und Beispiel für BEDINGUNG 1 erfragt; danach «Erkläre meine Bedingungen. Welchen Fall habe ich nicht getestet?»
+Ergebnis:  if (a === 5 && b === 6) → alle richtig; else if (a === 5 || b === 6) → eine richtig; else → keine richtig.
+           KI-Erklärung: Reihenfolge ist wichtig – die strengere Bedingung (&&) muss vor || stehen, sonst meldet 5/6 nur «eine».
+           Ungetesteter Fall laut KI: ein Feld richtig, das andere leer (5 / leer).
+Korrektur: BEDINGUNG 1 nach Beispiel der KI geschrieben, BEDINGUNG 2 selbst (&& durch || ersetzt), Texte selbst formuliert.
+           Geprüft mit 6 Testfällen (5/6, 5/7, 4/6, 1/1, leer/leer, 5/leer) – alle wie erwartet, die Erklärung der KI stimmte.
+           Hinweis der KI nicht umgesetzt: leer/leer meldet «keine richtig» statt «bitte ausfüllen» (nicht Teil der Aufgabe).
+           Prompt-Log-Eintrag von der KI geschrieben.
