@@ -16,7 +16,8 @@ main {
 
 h1 {
   margin-top: 0;
-  color: blue; /* Überschrift blau färben */
+  color: black;       /* Überschrift schwarz */
+  font-weight: bold;  /* und fett */
 }
 
 button {
@@ -29,4 +30,49 @@ button {
 
 button:hover {
   background-color: #e6c000;
+}
+
+/* ---------- Schiebe-Puzzle ---------- */
+
+/* Infoleiste: Level · Zeit · Bestzeit */
+#infoleiste {
+  font-weight: bold;
+}
+
+/* Spielfeld als Raster mit 3 Spalten (3×3).
+   Später ändert script.js die 3 auf 4 oder 5, wenn das Feld grösser wird. */
+#spielfeld {
+  display: grid;
+  grid-template-columns: repeat(3, 80px);
+  gap: 6px;
+  margin: 16px 0;
+}
+
+/* Eine Kachel: quadratisch, Zahl in der Mitte */
+.kachel {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;      /* Zahl senkrecht mittig */
+  justify-content: center;  /* Zahl waagrecht mittig */
+  font-size: 2rem;
+  font-weight: bold;
+  background-color: #ffd500;
+  border-radius: 8px;
+  cursor: pointer;          /* Hand-Symbol: man kann klicken */
+  user-select: none;        /* Zahl wird beim Klicken nicht markiert */
+}
+
+/* Das leere Feld: hellgrau, nicht anklickbar */
+.kachel.leer {
+  background-color: #eeeeee;
+  cursor: default;
+}
+
+/* Meldung «Gelöst!» */
+#meldung {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: green;
+  min-height: 1.5em;        /* Platz freihalten, auch wenn die Meldung leer ist */
 }

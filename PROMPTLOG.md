@@ -69,3 +69,13 @@ Ergebnis:  index.html mit 5 Bereichen, 9 Platzhalter-Kacheln (1–7, leer, 8) un
 Korrektur: Selbst entschieden: Bereiche aus der Datenkarte übernommen, nächstes Level per Button statt automatisch.
            Geprüft: Vorschau zeigt die Seite. Konsole: nur 404 für favicon.ico (Tab-Symbol fehlt) – kein Fehler im Code.
            Code von der KI, Prompt-Log-Eintrag von der KI geschrieben.
+
+### #5 · Tag 2
+Ziel:      Spielfeld als 3×3-Raster darstellen (style.css)
+Modus:     Browser-Chat (Claude) – die KI hat style.css ergänzt
+Prompt:    «kannst den Schritt direkt machen» (Schritt 3: Raster mit CSS)
+Ergebnis:  Neue Regeln für #infoleiste, #spielfeld (display: grid, 3 Spalten), .kachel, .kachel.leer und #meldung;
+           bestehende Regeln (body, main, h1, button) nicht verändert
+Korrektur: Angepasst: Titel schwarz und fett statt blau (selbst entschieden, von der KI umgesetzt).
+           Geprüft: Vorschau zeigt das 3×3-Feld mit hellgrauer Lücke zwischen 7 und 8; Titel schwarz und fett.
+           Code und Prompt-Log-Eintrag von der KI geschrieben.
