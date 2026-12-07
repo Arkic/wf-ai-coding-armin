@@ -7,8 +7,13 @@ let kacheln = [1, 2, 3, 4, 5, 6, 7, 0, 8];
 // Feldgrösse: vorerst fest 3 (also 3×3). Später wird sie aus level berechnet.
 const feldgroesse = 3;
 
-// Element aus index.html holen
+// Zustand: Ist das Level gelöst? (Name aus dem Datenmodell)
+let geloest = false;
+
+// Elemente aus index.html holen
 const spielfeld = document.getElementById("spielfeld");
+const meldung = document.getElementById("meldung");
+const naechstesLevelButton = document.getElementById("naechstes-level");
 
 // Zeichnet das Spielfeld neu aus der Liste kacheln
 function zeichneSpielfeld() {
@@ -55,8 +60,24 @@ function liegtNebenLeerem(index) {
   return nebeneinander || uebereinander;
 }
 
+// Ist das Level gelöst? Richtige Reihenfolge: 1, 2, 3 … und die 0 ganz am Ende
+function istGeloest() {
+  // Wiederholung: jede Stelle ausser der letzten muss die Zahl index + 1 enthalten
+  for (let index = 0; index < kacheln.length - 1; index++) {
+    if (kacheln[index] !== index + 1) {
+      return false;                        // eine falsche Zahl genügt → nicht gelöst
+    }
+  }
+  return kacheln[kacheln.length - 1] === 0; // ganz am Ende muss das leere Feld sein
+}
+
 // Klick auf eine Kachel: nur Nachbarn des leeren Felds rutschen
 function kachelAngeklickt(index) {
+  // Entscheidung: Level schon gelöst → keine Kachel rutscht mehr
+  if (geloest) {
+    return;
+  }
+
   // Entscheidung: liegt nicht daneben → nichts tun
   if (!liegtNebenLeerem(index)) {
     return;
@@ -68,6 +89,13 @@ function kachelAngeklickt(index) {
   kacheln[index] = 0;
 
   zeichneSpielfeld();                      // neu anzeigen
+
+  // Nach jedem Zug prüfen: gelöst? → Meldung und Button zeigen
+  if (istGeloest()) {
+    geloest = true;
+    meldung.textContent = "Gelöst!";
+    naechstesLevelButton.hidden = false;   // Button einblenden (macht noch nichts)
+  }
 }
 
 // Beim Laden der Seite das Spielfeld zum ersten Mal zeichnen

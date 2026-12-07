@@ -127,3 +127,18 @@ Korrektur: Plan mit drei Fragen geprüft: passt zu SPEC.md, nur nötige Dateien,
            Diff-Entscheid: Keep – Plan eingehalten, keine ungefragten Änderungen.
            Getestet von der KI mit 8 simulierten Klicks (diagonal, weit weg, leeres Feld, Nachbarn, Index-2/3-Fall) – alle OK.
            Prompt-Log-Eintrag von der KI geschrieben.
+
+### #10 · Tag 3
+Ziel:      User Story 3 (Sprint 1): Ich sehe, dass ich ein Level gelöst habe
+Modus:     Agent (Plan → Umsetzen) – Claude im Chat statt Claude Code in VS Code
+Prompt:    Plan der KI: geloest (Datenmodell), istGeloest() mit Schleife, nach jedem Zug prüfen → «Gelöst!» + Button zeigen,
+           danach keine Züge mehr. Nur script.js. Freigabe: «mach alles».
+Ergebnis:  script.js: let geloest = false; Funktion istGeloest() (Schleife über kacheln, 0 am Ende);
+           in kachelAngeklickt: Sperre wenn gelöst, nach jedem Zug Prüfung → Meldung «Gelöst!», Button «Nächstes Level» sichtbar.
+           Der Button macht noch nichts (Level ist eine eigene Story). Nur script.js geändert.
+Korrektur: Diff-Entscheid: Keep – Plan eingehalten, keine Extras, nur eine Datei.
+           Getestet von der KI mit 10 simulierten Klicks: Diagonale (4, 6) bewegen sich nicht, Nachbarn hin und zurück,
+           8 → «Gelöst!» + Button sichtbar, danach sind alle Kacheln gesperrt – alle OK.
+           Gefunden beim Testen: In der Test-Anleitung der KI war die 5 fälschlich als «diagonal» bezeichnet –
+           sie liegt direkt über dem leeren Feld und rutscht zu Recht. Anleitung korrigiert, Code war richtig.
+           Prompt-Log-Eintrag von der KI geschrieben.
