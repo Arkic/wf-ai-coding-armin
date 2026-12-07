@@ -36,7 +36,7 @@ Nur für mich – zum Spielen, wenn mir langweilig ist.
 | Frage | Meine App |
 | --- | --- |
 | Welche Daten gibt es? | `level` (Zahl), z. B. 1<br>`feldgroesse` (Zahl, berechnet aus `level`): 3, 4 oder 5<br>`kacheln` (Liste von Zahlen), z. B. `[1, 2, 3, 4, 5, 6, 7, 0, 8]` – 0 = leeres Feld<br>`zeit` (Zahl, Sekunden)<br>`bestzeiten` (je eine Zahl für 3×3, 4×4, 5×5, im Browser gespeichert) |
-| Welche Eingaben braucht es? | Klick auf eine Kachel (welche Kachel angeklickt wurde) |
+| Welche Eingaben braucht es? | Klick auf eine Kachel (welche Kachel angeklickt wurde)<br>Klick auf den Button «Nächstes Level» (erscheint erst, wenn das Level gelöst ist) |
 | Welche Entscheidungen werden getroffen? | Liegt die angeklickte Kachel direkt neben dem leeren Feld (oben, unten, links, rechts – nicht diagonal)? → rutscht / passiert nichts<br>Sind alle Kacheln in der richtigen Reihenfolge (1, 2, 3 …, leeres Feld unten rechts)? → Level gelöst, Uhr stoppt<br>Sind 5 Levels geschafft? → Feld eine Stufe grösser (höchstens 5×5)<br>Ist die Zeit besser als die Bestzeit für diese Feldgrösse? → neue Bestzeit speichern<br>Ist das Feld nach dem Mischen schon gelöst? → neu mischen |
 | Was wird wiederholt? | Uhr: jede Sekunde +1<br>Raster zeichnen: für jede Kachel ein Feld anzeigen<br>Gelöst prüfen: jede Kachel mit ihrer richtigen Position vergleichen<br>Mischen: viele zufällige, aber erlaubte Züge (damit das Puzzle lösbar bleibt) |
 | Was ist der Zustand? | Anordnung der Kacheln, aktuelles Level, laufende Zeit, Bestzeiten |
@@ -45,7 +45,7 @@ Nur für mich – zum Spielen, wenn mir langweilig ist.
 ## Offene Fragen
 *Was ist noch unklar? (z. B. Antworten aus dem KI-Sparring an Tag 1)*
 
-- Wie startet das nächste Level – automatisch oder per Button?
+- ~~Wie startet das nächste Level – automatisch oder per Button?~~ → entschieden: per Button «Nächstes Level»
 - Was kommt nach Level 15 – endlos 5×5 oder Spielende?
 - Soll auch das erreichte Level gespeichert werden (damit ich nach einem Neustart nicht wieder bei Level 1 beginne)?
 

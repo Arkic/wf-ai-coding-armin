@@ -19,7 +19,6 @@ eines Einsteigers.
 - Lies vor grösseren Änderungen SPEC.md – dort stehen Idee, User Stories und Datenmodell.
 - Ändere nur die Dateien, die für den Auftrag nötig sind. Keine ungefragten Umbauten.
 - Wenn ein Auftrag gross ist: zuerst einen kurzen Plan vorschlagen und auf mein OK warten.
-- PROMPTLOG.md schreibe ich selbst – diese Datei nicht verändern.
 
 ## Lernmodus
 - Schreibe einfachen, gut lesbaren Code mit kurzen deutschen Kommentaren.

@@ -3,17 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mein Projekt</title>
-  <link rel="stylesheet"
-        href="style.css">
+  <title>Schiebe-Puzzle</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
-    <h1>Hallo, Armin!</h1>
-    <p>Das ist der Startpunkt für mein Projekt im Wahlfach «Programmieren lernen mit KI».</p>
+    <!-- 1 Überschrift -->
+    <h1>Schiebe-Puzzle</h1>
 
-    <button id="knopf">Klick mich</button>
-    <p id="ausgabe">Noch nicht geklickt.</p>
+    <!-- 2 Infoleiste: Level, Zeit, Bestzeit -->
+    <p id="infoleiste">
+      <span id="level">Level 1</span> ·
+      <span id="zeit">Zeit 0:00</span> ·
+      <span id="bestzeit">Bestzeit –</span>
+    </p>
+
+    <!-- 3 Spielfeld -->
+    <!-- Vorläufig 9 feste Kacheln, damit man das Raster sieht. -->
+    <!-- Später zeichnet script.js die Kacheln aus der Liste «kacheln». -->
+    <div id="spielfeld">
+      <div class="kachel">1</div>
+      <div class="kachel">2</div>
+      <div class="kachel">3</div>
+      <div class="kachel">4</div>
+      <div class="kachel">5</div>
+      <div class="kachel">6</div>
+      <div class="kachel">7</div>
+      <div class="kachel leer"></div>
+      <div class="kachel">8</div>
+    </div>
+
+    <!-- 4 Meldung: zuerst leer, später «Gelöst!» -->
+    <p id="meldung"></p>
+
+    <!-- 5 Button für das nächste Level: versteckt (hidden), bis das Level gelöst ist -->
+    <button id="naechstes-level" hidden>Nächstes Level</button>
   </main>
 
   <script src="script.js"></script>
