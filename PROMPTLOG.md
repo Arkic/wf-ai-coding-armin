@@ -46,3 +46,15 @@ Korrektur: Selbst beantwortet: Eingabe = Klick, Zustand = Kachelanordnung, Ausga
            Erkannt: «neben» heisst nicht diagonal. Zufälliges Verteilen kann unlösbare Puzzles ergeben.
            Offene Fragen notiert: Wie startet das nächste Level? Was kommt nach Level 15? Wird das Level gespeichert?
            Aufbau dieses Prompt-Logs von der KI ordnen lassen (Inhalt von mir).
+
+### #3 · Tag 2
+Ziel:      Bug-Hunt: alle Fehler im Steckbrief finden und korrigieren
+Modus:     Claude Desktop als Tutor – Tipps, keine Lösungen
+Prompt:    Konsolen-Meldungen in den Chat kopiert oder Fehler in eigenen Worten geschildert, danach um Erklärung gefragt
+Ergebnis:  1. Bug: Zeile 15 von script.js, fehlende ) → SyntaxError
+           2. Bug: Wohnort steht in script.js als «wohnrot» statt «wohnort» → TypeError (null)
+           3. Bug: In der Ausgabe kommt 2-mal der Name statt das Hobby vor – keine Fehlermeldung, nur in der Ausgabe ersichtlich
+Korrektur: Bug 1 und 2 selbst in der Konsole gefunden; die KI hat erklärt, wie man die Meldungen liest (null = Element nicht gefunden).
+           Bug 3 selbst in der Ausgabe gesehen, nach dem Tipp, Zeile 11 anzuschauen. Alle 3 Fehler selbst im Code korrigiert.
+           Gelernt: Es gibt Fehler mit Meldung (SyntaxError, TypeError) und Fehler ohne Meldung, die man nur durch Testen findet.
+           Eintrag von der KI aufräumen und Korrektur-Zeile aus dem Chat zusammenfassen lassen.
