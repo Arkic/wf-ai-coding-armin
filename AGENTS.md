@@ -30,4 +30,6 @@ eines Einsteigers.
 - Keine Personendaten, Passwörter oder Schlüssel in Code, Kommentaren oder Beispieldaten.
 
 ## Eigene Regeln (ab Tag 3)
-<!-- Ergänzen Sie hier Regeln für Ihr Projekt, z. B. Farben, Begriffe, Spielregeln. -->
+- Die Kacheln stehen nur in der Liste `kacheln` in script.js; 0 = leeres Feld (siehe Datenmodell in SPEC.md).
+- Eine Kachel darf nur rutschen, wenn sie direkt oben, unten, links oder rechts neben dem leeren Feld liegt – nicht diagonal und nicht über den Zeilenrand.
+- Namen genau wie im Datenmodell in SPEC.md: `level`, `kacheln`, `zeit`, `geloest`, `feldgroesse`, `sekunden`, `bestzeiten`.
