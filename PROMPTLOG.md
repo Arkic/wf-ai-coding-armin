@@ -58,3 +58,14 @@ Korrektur: Bug 1 und 2 selbst in der Konsole gefunden; die KI hat erklärt, wie 
            Bug 3 selbst in der Ausgabe gesehen, nach dem Tipp, Zeile 11 anzuschauen. Alle 3 Fehler selbst im Code korrigiert.
            Gelernt: Es gibt Fehler mit Meldung (SyntaxError, TypeError) und Fehler ohne Meldung, die man nur durch Testen findet.
            Eintrag von der KI aufräumen und Korrektur-Zeile aus dem Chat zusammenfassen lassen.
+
+### #4 · Tag 2
+Ziel:      Grundgerüst index.html mit den Bereichen aus der SPEC
+Modus:     Browser-Chat (Claude) – die KI hat index.html geschrieben
+Prompt:    Bereiche bestätigt (Überschrift, Infoleiste, Spielfeld, Meldung, Button); Entscheid: nächstes Level per Button
+Ergebnis:  index.html mit 5 Bereichen, 9 Platzhalter-Kacheln (1–7, leer, 8) und verstecktem Button «Nächstes Level»;
+           alter Klick-Zähler aus script.js entfernt (id «knopf» gibt es nicht mehr → sonst TypeError null);
+           Entscheid in SPEC.md eingetragen
+Korrektur: Selbst entschieden: Bereiche aus der Datenkarte übernommen, nächstes Level per Button statt automatisch.
+           Geprüft: Vorschau zeigt die Seite. Konsole: nur 404 für favicon.ico (Tab-Symbol fehlt) – kein Fehler im Code.
+           Code von der KI, Prompt-Log-Eintrag von der KI geschrieben.
