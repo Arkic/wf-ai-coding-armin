@@ -112,3 +112,18 @@ Ergebnis:  Objekt Bestzeit (feldgroesse, sekunden) mit 3 Beispieldatensätzen al
 Korrektur: Vorschlag gelesen und übernommen. Selbst-Check User Story 6 (Bestzeit pro Feldgrösse): bestzeiten[0].sekunden → 42 ✓
            Syntax der Datensätze von der KI getestet (kein Fehler). Schritt 4 (Ask) entfällt, weil das Modell schon von der KI kam.
            Prompt-Log-Eintrag von der KI geschrieben.
+
+### #9 · Tag 3
+Ziel:      User Story 2 per Agent: Kachel neben dem leeren Feld anklicken → sie rutscht ins leere Feld
+Modus:     Agent (Plan → Umsetzen) – Claude im Chat statt Claude Code in VS Code
+Prompt:    «Plane (noch nicht umsetzen): User Story 2 … Halte dich an AGENTS.md und an das Datenmodell in SPEC.md.
+           Nur dieses eine Feature – kein Mischen, keine Uhr, kein Level, keine Bestzeit.»
+           Antwort auf den Plan: «Meldung entfernen. Nicht benachbarte Kachel: nichts tun. Sonst wie geplant – bitte umsetzen.»
+Ergebnis:  script.js: Liste kacheln, feldgroesse = 3, zeichneSpielfeld() (Schleife), liegtNebenLeerem(index)
+           (Zeile/Spalte mit Math.floor und %), kachelAngeklickt(index) (tauschen + neu zeichnen).
+           index.html: 9 Platzhalter-Kacheln entfernt. style.css, SPEC.md, PROMPTLOG.md vom Agenten unverändert.
+Korrektur: Plan mit drei Fragen geprüft: passt zu SPEC.md, nur nötige Dateien, keine Extras.
+           Zwei offene Fragen selbst entschieden: Meldung «Kachel X angeklickt» entfernen; nicht benachbarte Kachel → nichts tun.
+           Diff-Entscheid: Keep – Plan eingehalten, keine ungefragten Änderungen.
+           Getestet von der KI mit 8 simulierten Klicks (diagonal, weit weg, leeres Feld, Nachbarn, Index-2/3-Fall) – alle OK.
+           Prompt-Log-Eintrag von der KI geschrieben.
